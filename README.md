@@ -75,4 +75,4 @@ git reset --hard upstream/main
 ⚠️ Never commit `.env.local`. It's already in `.gitignore`.
 
 ---
-All students, schools-as-used and data are fictional.
+All students, parents and records are fictional. School names are used only for local realism.
