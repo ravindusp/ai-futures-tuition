@@ -17,3 +17,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Call AI routes from client components with `callAi(url, body)` from `lib/dev-usage.ts` (it records usage). For streaming routes, call `recordUsage([...])` yourself when the stream finishes.
 - Never hard-code API keys. Never commit `.env.local`.
 - Build on Vercel runs `scripts/db-setup.ts` (migrations + seed once) then `next build`. It skips DB setup if `DATABASE_URL` is missing.
+- `lib/db.ts` and anything importing it are server-only. Never import them (directly or indirectly) from a `"use client"` component; put shared constants/types in a separate file.
