@@ -1,37 +1,32 @@
-import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { listStudents } from "@/lib/tuition";
+import { Suspense } from "react";
+import { StudentsTable, type Row } from "@/components/students/students-table";
+import { facts, studentRow } from "@/lib/copilot-data";
 
-export default async function StudentsPage({ searchParams }: PageProps<"/students">) {
-  const { q } = (await searchParams) as { q?: string };
-  const rows = await listStudents(q?.trim());
+export default async function StudentsPage() {
+  const f = await facts();
+  const rows: Row[] = [...f.studentById.values()]
+    .map((s) => {
+      const r = studentRow(f, s.id)!;
+      const tracks = [...f.tracks.entries()].filter(([k]) => k.startsWith(`${s.id}:`)).map(([, t]) => t);
+      const marks = tracks.flatMap((t) => t.marks).sort((a, b) => a.date.localeCompare(b.date));
+      return {
+        ...r,
+        classes: tracks.map((t) => f.classById.get(t.classId)?.subject).join(", "),
+        trend: marks.map((m) => Math.round(m.pct)),
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const atRiskIds = [...new Set(f.outliers.filter((o) => o.severity === "high" && o.studentId && o.kind !== "suspicious_note").map((o) => o.studentId!))];
+
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <h1 className="text-2xl font-semibold">Students</h1>
-      <form className="flex gap-2">
-        <Input name="q" defaultValue={q} placeholder="Search by name" />
-        <Button type="submit" variant="secondary">Search</Button>
-      </form>
-      <div className="rounded-lg border bg-background">
-        <Table>
-          <TableHeader>
-            <TableRow><TableHead>Name</TableHead><TableHead>Level</TableHead><TableHead className="hidden md:table-cell">School</TableHead><TableHead className="hidden sm:table-cell">Classes</TableHead></TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((s) => (
-              <TableRow key={s.id}>
-                <TableCell><Link href={`/students/${s.id}`} className="font-medium hover:underline">{s.name}</Link></TableCell>
-                <TableCell><Badge variant="secondary">{s.level}</Badge></TableCell>
-                <TableCell className="hidden md:table-cell text-muted-foreground">{s.school}</TableCell>
-                <TableCell className="hidden sm:table-cell text-muted-foreground">{s.classes}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+    <div className="mx-auto max-w-7xl space-y-5">
+      <div>
+        <h2 className="text-3xl font-black tracking-tight">Students</h2>
+        <p className="text-muted-foreground">Badges are computed from marks, attendance and fees. Try asking the copilot to filter this page for you.</p>
       </div>
+      <Suspense>
+        <StudentsTable rows={rows} atRiskIds={atRiskIds} />
+      </Suspense>
     </div>
   );
 }

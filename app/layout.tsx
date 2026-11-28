@@ -1,58 +1,50 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Lora, Montserrat, Space_Mono } from "next/font/google";
 import { SetupNeeded } from "@/components/app/setup-needed";
+import { CopilotProvider } from "@/components/copilot/copilot-provider";
 import { DevPanel } from "@/components/dev-panel";
+import { AppSidebar } from "@/components/shell/app-sidebar";
+import { Providers } from "@/components/shell/providers";
+import { SiteHeader } from "@/components/shell/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { site } from "@/lib/site";
+import { facts } from "@/lib/copilot-data";
 import "./globals.css";
 
 // Always render with fresh data from the database.
 export const dynamic = "force-dynamic";
 
-const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
+const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["400", "700"] });
+const lora = Lora({ variable: "--font-lora", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: site.name,
-  description: site.tagline,
+  title: "Tuition.ai · Sir's classes",
+  description: "An AI-native tuition class manager.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const Icon = site.icon;
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const hasDb = Boolean(process.env.DATABASE_URL);
+  const f = hasDb ? await facts() : null;
+  const classes = f ? f.classSummary.map((c) => ({ id: c.id, name: c.name, day: c.day })) : [];
+  const students = f ? [...f.studentById.values()].map((s) => ({ id: s.id, name: s.name })).sort((a, b) => a.name.localeCompare(b.name)) : [];
+
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-muted/40 font-sans">
-        <TooltipProvider>
-          <div className="flex min-h-screen flex-col md:flex-row">
-            <aside className="border-b bg-background md:w-56 md:shrink-0 md:border-b-0 md:border-r">
-              <div className="flex items-center gap-2 px-4 py-4">
-                <Icon className="size-5" />
-                <div>
-                  <div className="font-semibold leading-tight">{site.name}</div>
-                  <div className="text-xs text-muted-foreground">{site.tagline}</div>
-                </div>
-              </div>
-              <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:pb-4">
-                {site.nav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-md px-3 py-2 text-sm hover:bg-muted whitespace-nowrap"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-            </aside>
-            <main className="min-w-0 flex-1 px-4 py-6 pb-40 md:px-8">
-              {process.env.DATABASE_URL ? children : <SetupNeeded />}
-            </main>
-          </div>
-          <DevPanel />
-          <Toaster />
-        </TooltipProvider>
+    <html lang="en" suppressHydrationWarning className={`${montserrat.variable} ${spaceMono.variable} ${lora.variable} h-full antialiased`}>
+      <body className="min-h-full bg-background font-sans">
+        <Providers>
+          <CopilotProvider>
+            <SidebarProvider>
+              <AppSidebar classes={classes} atRisk={f?.kpis.atRisk ?? 0} />
+              <SidebarInset className="bg-dots">
+                <SiteHeader students={students} />
+                <main className="min-w-0 flex-1 px-4 py-6 pb-28 md:px-8">{hasDb ? children : <SetupNeeded />}</main>
+              </SidebarInset>
+            </SidebarProvider>
+            <DevPanel />
+          </CopilotProvider>
+          <Toaster position="top-center" />
+        </Providers>
       </body>
     </html>
   );
