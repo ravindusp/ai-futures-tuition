@@ -8,7 +8,7 @@ import OpenAI from "openai";
  *  - No caching     → the full prompt is re-sent every time
  *  - No memory      → every call starts from scratch
  *  - Text only      → no structured output, no UI
- *  - Thinking OFF   → LLM_REASONING_EFFORT=off (try low → max and watch 🧠 in the dev panel)
+ *  - Thinking OFF   → LLM_REASONING_EFFORT=none (try low → max and watch 🧠 in the dev panel)
  *
  * Watch the dev panel (bottom of the page) while you improve it.
  */
@@ -100,7 +100,7 @@ export async function ask(
 }
 
 /**
- * Thinking / reasoning. Set LLM_REASONING_EFFORT to off | low | medium | high | xhigh | max.
+ * Thinking / reasoning. Set LLM_REASONING_EFFORT to none | minimal | low | medium | high | xhigh | max.
  * More thinking = smarter on hard problems, but slower and more tokens.
  */
 export function reasoningParams(): Record<string, unknown> {

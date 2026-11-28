@@ -15,7 +15,7 @@ Open [`lib/ai.ts`](lib/ai.ts). The AI helper has:
 - **No caching design**: watch 💾 cached in the dev panel
 - **No memory**: every call starts from scratch
 - **Text only**: no structured output, no UI
-- **Thinking off**: `LLM_REASONING_EFFORT=off`. Try `low` up to `max` and watch 🧠 in the dev panel
+- **Thinking off**: `LLM_REASONING_EFFORT=none`. Try `low` up to `max` and watch 🧠 in the dev panel
 
 Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``).
 
