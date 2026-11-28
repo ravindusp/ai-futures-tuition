@@ -19,7 +19,7 @@ COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY drizzle ./drizzle
-COPY drizzle.config.ts package.json ./
+COPY drizzle.config.ts package.json tsconfig.json ./
 COPY db ./db
 COPY lib ./lib
 COPY seed ./seed
