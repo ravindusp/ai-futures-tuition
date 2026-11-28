@@ -12,7 +12,7 @@ export function getDb(): DB {
   const url = process.env.DATABASE_URL;
   if (!url) {
     throw new Error(
-      "DATABASE_URL is missing. On Vercel: Storage → Create → Neon → connect it to this project, then Redeploy. Locally: run `npx vercel env pull .env.local`."
+      "DATABASE_URL is missing. On Vercel: Storage → Create → Neon → connect it to this project, then Redeploy. Locally: copy it from Vercel → Storage → your Neon database → .env.local tab → Copy Snippet, and paste it into .env.local."
     );
   }
   // prepare:false keeps it compatible with connection poolers (Neon, Supabase, PgBouncer)

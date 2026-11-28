@@ -47,19 +47,31 @@ Push a branch → you get a **preview URL**. Merge to `main` → production.
 
 ## Run locally
 
+No Postgres needed on your laptop: you connect to the same Neon database as your live site.
+
 ```bash
 npm install
-npx vercel link            # connect to your Vercel project
-npx vercel env pull .env.local
-npm run db:migrate && npm run db:seed
+cp .env.example .env.local
+```
+
+Then paste two things at the **bottom** of `.env.local`:
+
+1. Your LLM block from the Lab Hub
+2. Your database: Vercel → your project → **Storage** → your **Neon** database → **.env.local** tab → **Copy Snippet**
+
+(`vercel env pull` can't do this: the Neon variables are marked Sensitive, so the CLI only gets placeholders.)
+
+```bash
 npm run dev
 ```
+
+The tables and sample data already exist (your first deploy created them). ⚠️ Don't run `npm run db:seed` or `db:reset`: they **delete everything** and reload the sample data, and your laptop shares the database with your live site.
 
 ## Changing the database
 
 1. Edit `db/schema.ts`
 2. `npm run db:generate`: creates a migration in `drizzle/`
-3. `npm run db:migrate`: applies it locally (Vercel applies it on every deploy)
+3. `npm run db:migrate`: applies it to your Neon database now (Vercel also applies it on every deploy)
 4. Commit the migration
 
 It's plain Postgres (Drizzle + `DATABASE_URL`), so it also runs on Supabase, Coolify, or any server.
