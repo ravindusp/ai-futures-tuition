@@ -1,4 +1,4 @@
-# Used for the "Move it to your own server (Coolify)" tip. Vercel doesn't use this.
+# Production image (used by the AI Futures Lab hosting on Coolify).
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -19,7 +19,7 @@ COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY drizzle ./drizzle
-COPY drizzle.config.ts package.json ./
+COPY drizzle.config.ts package.json tsconfig.json ./
 COPY db ./db
 COPY lib ./lib
 COPY seed ./seed
