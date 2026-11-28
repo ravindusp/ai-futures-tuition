@@ -70,3 +70,17 @@ export const scanSchema = z.object({
   ),
 });
 export type Scan = z.infer<typeof scanSchema>;
+
+export const quizSchema = z.object({
+  title: z.string(),
+  questions: z.array(
+    z.object({
+      question: z.string().describe("Short question, max 140 characters"),
+      options: z.array(z.string()).describe("Exactly 4 short options"),
+      answer: z.number().int().describe("Index 0–3 of the correct option"),
+      explanation: z.string().describe("One sentence on why it's right"),
+    })
+  ),
+});
+export type Quiz = z.infer<typeof quizSchema>;
+export const QUESTION_SECONDS = 20;

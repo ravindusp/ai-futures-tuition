@@ -107,6 +107,7 @@ export const quizSessions = pgTable("quiz_sessions", {
   topic: text("topic").notNull(),
   questions: jsonb("questions").notNull(),
   status: text("status").notNull().default("lobby"),
+  hostKey: text("host_key"),
   currentIndex: integer("current_index").notNull().default(0),
   questionStartedAt: timestamp("question_started_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

@@ -1,7 +1,7 @@
 import { CalendarDays, Phone, School } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { addNote } from "@/app/students/actions";
+import { addNote } from "@/app/(app)/students/actions";
 import { FlagBadge } from "@/components/gen/bits";
 import { MarksLine } from "@/components/students/student-charts";
 import { ParentMessageDialog, StudentSummary } from "@/components/students/student-ai";
