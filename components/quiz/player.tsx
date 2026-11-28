@@ -1,23 +1,21 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { TILE, useQuiz } from "./use-quiz";
 
 export function Player({ code }: { code: string }) {
-  const [player, setPlayer] = useState<{ id: number; name: string } | null>(null);
+  const [player, setPlayer] = useState<{ id: number; name: string } | null>(() => {
+    const saved = localStorage.getItem(`quiz-player-${code}`);
+    return saved ? JSON.parse(saved) : null;
+  });
   const [name, setName] = useState("");
   const [joining, setJoining] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [picked, setPicked] = useState<Record<number, number>>({});
-
-  useEffect(() => {
-    const saved = localStorage.getItem(`quiz-player-${code}`);
-    if (saved) setPlayer(JSON.parse(saved));
-  }, [code]);
 
   const { state, error } = useQuiz(code, { player: player?.id });
 

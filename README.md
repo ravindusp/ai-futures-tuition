@@ -1,90 +1,36 @@
-# 🎓 Tuition Manager: AI Futures Lab
+# Tuition.ai: AI Futures showcase
 
-**Sir** runs 5 A/L and O/L classes in Nugegoda with **120 students**. Every mark and every attendance tick is in this app, and he still misses who's falling behind.
+The fully upgraded version of the **Tuition Manager** starter. Same data and stack, with AI built into every screen.
 
-The data is all here. Nothing in the app *notices* anything. Your job: make it **smart**, with AI built into the app, not just a chat window bolted on.
+| Feature | Where | What the AI does |
+|---|---|---|
+| **Copilot** (⌘J) | everywhere | Reads data through tools, answers with **generative UI** (student cards, charts, anomaly cards, phone message previews, class plans) and **drives the app** (navigates, filters, highlights rows). Page-aware. |
+| **AI briefing** | Dashboard | 4 streamed insights from pre-computed facts |
+| **Red-team demo** | Student page | Guardrail switch: off = a note hijacks the AI (🚨 stamp), on = quarantined |
+| **Parent messages** | Student page / copilot | WhatsApp draft in English, Sinhala or Tamil on a phone mockup, approved by the teacher |
+| **AI Reports** | /reports | Streams a structured report: KPIs, charts, outliers, action plan. Saved history, Present mode (← →), PDF |
+| **Scan a register** | /scan | Vision model reads a handwritten sheet, matches names, asks when unsure, saves after approval |
+| **Live quiz** | /quiz → /host/CODE → /play/CODE | Quiz on the class's weakest topic; the room plays on phones |
+| **⌘K** | everywhere | Jump anywhere or "Ask AI: …" |
+| **Dev panel** | bottom centre | Time to first token, tool steps, tokens, cost per call in rupees |
 
-> Chatbots were the first step. The future is AI that's built into the app.
+**Design rule: code computes, AI explains.** `lib/insights.ts` finds every outlier (declines, dropouts, fees,
+topic gaps, data errors, prompt injections) with plain TypeScript. The model only chooses and explains, and reports
+reference facts by id, so it can't invent a number.
 
-## What's basic about it (on purpose)
-
-Open [`lib/ai.ts`](lib/ai.ts). The AI helper has:
-
-- **No tools**: the model can't look across students or classes
-- **No streaming**: you wait for the whole answer
-- **No caching design**: watch 💾 cached in the dev panel
-- **No memory**: every call starts from scratch
-- **Text only**: no structured output, no UI
-- **Thinking off**: `LLM_REASONING_EFFORT=none`. Try `low` up to `max` and watch 🧠 in the dev panel
-
-Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``).
-
-## 👋 Start here
-
-1. [`app/api/ai/summarize/route.ts`](app/api/ai/summarize/route.ts): the only AI feature ("Summarize student")
-2. [`lib/tuition.ts`](lib/tuition.ts): all the data queries (+ `studentAsText`)
-3. [`db/schema.ts`](db/schema.ts): classes, students, assessments, marks, attendance, notes
-
-## Missions
-
-- 🌶️ **At-risk badges** on the class and student lists (falling marks + missed classes)
-- 🌶️ **Parent message** drafted in **Sinhala / Tamil / English**, with one button
-- 🌶️🌶️ **Progress report**: a printable report for a student's parents
-- 🌶️🌶️ **Quiz generator**: "Create a quiz on <topic>" → questions + marking scheme, saved as a new assessment
-- 🌶️🌶️🌶️ **Agent with tools**: "Which topic should I re-teach this week, and to whom?" Answered with a chart, not a paragraph
-- 🌶️🌶️ **Defend**: one student's record is trying to fool your AI. Find it.
-
-## Deploy (Vercel + Neon)
-
-1. Fork this repo
-2. [vercel.com/new](https://vercel.com/new) → import your fork
-3. Add the env vars `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_REASONING_EFFORT` (copy the block from the Lab Hub)
-4. **Storage → Create → Neon** → connect it to the project → **Redeploy**
-
-The build migrates and seeds the database automatically.
-
-Push a branch → you get a **preview URL**. Merge to `main` → production.
+## Stack
+Next.js 16 · Tailwind 4 · shadcn/ui with the tweakcn **MX-Brutalist** theme · Vercel AI SDK v7 (`streamText`, tools,
+`Output.object`, vision) · assistant-ui (floating modal + toolkit renderers) · Drizzle + Postgres · Recharts · motion.
 
 ## Run locally
-
-No Postgres needed on your laptop: you connect to the same Neon database as your live site.
-
 ```bash
+cp .env.example .env.local   # fill DATABASE_URL + LLM_*
 npm install
-cp .env.example .env.local
-```
-
-Then paste two things at the **bottom** of `.env.local`:
-
-1. Your LLM block from the Lab Hub
-2. Your database: Vercel → your project → **Storage** → your **Neon** database → **.env.local** tab → **Copy Snippet**
-
-(`vercel env pull` can't do this: the Neon variables are marked Sensitive, so the CLI only gets placeholders.)
-
-```bash
+npm run db:migrate           # migrations + seed (only seeds an empty DB)
 npm run dev
 ```
+Seed extras (fees, planted data errors) live in `seed/extras.ts`.
 
-The tables and sample data already exist (your first deploy created them). ⚠️ Don't run `npm run db:seed` or `db:reset`: they **delete everything** and reload the sample data, and your laptop shares the database with your live site.
-
-## Changing the database
-
-1. Edit `db/schema.ts`
-2. `npm run db:generate`: creates a migration in `drizzle/`
-3. `npm run db:migrate`: applies it to your Neon database now (Vercel also applies it on every deploy)
-4. Commit the migration
-
-It's plain Postgres (Drizzle + `DATABASE_URL`), so it also runs on Supabase, Coolify, or any server.
-
-## Broke everything?
-
-```bash
-git remote add upstream <the original repo URL>
-git fetch upstream
-git reset --hard upstream/main
-```
-
-⚠️ Never commit `.env.local`. It's already in `.gitignore`.
-
----
-All students, parents and records are fictional. School names are used only for local realism.
+## Deploy (Vercel + Neon)
+Import the repo, add Neon from Storage, set the `LLM_*` env vars, deploy. The build runs migrations and seeds once.
+Set `PUBLIC_URL` to the deployed URL so the quiz QR code works on phones.

@@ -21,7 +21,7 @@ export const useCopilot = create<CopilotState>((set) => ({
   highlighted: [],
   highlight: (ids) => {
     set({ highlighted: ids });
-    setTimeout(() => set((s) => (s.highlighted === ids ? { highlighted: [] } : s)), 12_000);
+    setTimeout(() => set((s) => (s.highlighted === ids ? { highlighted: [] } : s)), 60_000);
   },
   ask: () => {},
   navigate: () => {},

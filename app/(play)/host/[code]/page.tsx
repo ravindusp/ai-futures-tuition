@@ -1,4 +1,4 @@
-import { HostScreen } from "@/components/quiz/host-screen";
+import { HostScreen } from "@/components/quiz/client-only";
 
 export default async function HostPage({ params }: PageProps<"/host/[code]">) {
   const { code } = await params;

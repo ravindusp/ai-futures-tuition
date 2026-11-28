@@ -44,13 +44,12 @@ export function Scanner({ classes }: { classes: { id: number; name: string }[] }
     setResult(null);
     setSaved(null);
     setBusy(true);
-    const t0 = performance.now();
     try {
       const res = await fetch("/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: dataUrl, classId: cls }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Scan failed");
       setResult(data);
-      setMs(performance.now() - t0);
+      setMs(data.ms ?? 0);
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
@@ -61,7 +60,7 @@ export function Scanner({ classes }: { classes: { id: number; name: string }[] }
   const onFile = async (f?: File | null) => {
     if (f) run(await toDataUrl(f));
   };
-  const useSample = async (s: (typeof SAMPLES)[number]) => {
+  const loadSample = async (s: (typeof SAMPLES)[number]) => {
     setClassId(s.classId);
     const blob = await fetch(s.src).then((r) => r.blob());
     run(await toDataUrl(blob), s.classId);
@@ -106,7 +105,7 @@ export function Scanner({ classes }: { classes: { id: number; name: string }[] }
           <div className="text-[11px] text-muted-foreground">or try a sample:</div>
           <div className="grid grid-cols-2 gap-2">
             {SAMPLES.map((s) => (
-              <button key={s.src} onClick={() => useSample(s)} disabled={busy} className="press group border-2 border-border bg-background p-1 text-left shadow-[var(--shadow-2xs)]">
+              <button key={s.src} onClick={() => loadSample(s)} disabled={busy} className="press group border-2 border-border bg-background p-1 text-left shadow-[var(--shadow-2xs)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.src} alt={s.label} className="h-24 w-full object-cover object-top" />
                 <div className="flex items-center gap-1 px-1 pt-1 text-[11px] font-bold"><FileImage className="size-3" /> {s.label}</div>

@@ -12,12 +12,9 @@ import { cn } from "@/lib/utils";
 import { TILE, useQuiz } from "./use-quiz";
 
 export function HostScreen({ code, publicUrl }: { code: string; publicUrl?: string }) {
-  const [hostKey, setHostKey] = useState<string | null>(null);
-  const [origin, setOrigin] = useState(publicUrl ?? "");
-  useEffect(() => {
-    setHostKey(sessionStorage.getItem(`quiz-host-${code}`));
-    if (!publicUrl) setOrigin(window.location.origin);
-  }, [code, publicUrl]);
+  // Rendered client-only (see client-only.tsx), so browser storage is safe to read here.
+  const [hostKey] = useState(() => sessionStorage.getItem(`quiz-host-${code}`));
+  const origin = publicUrl ?? window.location.origin;
   const { state, error } = useQuiz(code, { host: hostKey ?? undefined });
   const joinUrl = `${origin}/play/${code}`;
   const autoRevealed = useRef(-1);
