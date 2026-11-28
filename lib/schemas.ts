@@ -53,3 +53,20 @@ export const reportSchema = z.object({
   ),
 });
 export type Report = z.infer<typeof reportSchema>;
+
+export const scanSchema = z.object({
+  kind: z.enum(["attendance", "marks"]).describe("attendance = a register with ticks/crosses; marks = a list of scores"),
+  title: z.string().describe("Heading on the sheet, or a short description"),
+  date: z.string().describe("Date on the sheet as YYYY-MM-DD, or empty string if none"),
+  topic: z.string().describe("Topic for a marks sheet, else empty string"),
+  maxMarks: z.number().int().describe("Out of how many marks (e.g. 50), or 0 for attendance"),
+  rows: z.array(
+    z.object({
+      name: z.string().describe("The student's name exactly as written"),
+      present: z.boolean().describe("attendance: true if ticked/present"),
+      score: z.number().nullable().describe("marks: the score, or null if absent/blank"),
+      unclear: z.boolean().describe("true if the handwriting was hard to read"),
+    })
+  ),
+});
+export type Scan = z.infer<typeof scanSchema>;
