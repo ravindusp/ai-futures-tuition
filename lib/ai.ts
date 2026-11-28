@@ -54,7 +54,7 @@ export async function ask(
   const list = providers();
   if (list.length === 0) {
     throw new AiConfigError(
-      "No LLM configured. Add LLM_API_KEY, LLM_BASE_URL and LLM_MODEL in Vercel → Settings → Environment Variables, then Redeploy."
+      "No LLM configured. Locally: paste the block from step 3 on the AI Futures Lab Hub into .env.local and restart npm run dev. Live site: tell the presenter (the hub sets LLM_API_KEY, LLM_BASE_URL and LLM_MODEL)."
     );
   }
 

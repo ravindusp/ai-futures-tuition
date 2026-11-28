@@ -34,32 +34,25 @@ Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``).
 - 🌶️🌶️🌶️ **Agent with tools**: "Which topic should I re-teach this week, and to whom?" Answered with a chart, not a paragraph
 - 🌶️🌶️ **Defend**: one student's record is trying to fool your AI. Find it.
 
-## Deploy (Vercel + Neon)
+## Deploy (AI Futures Lab Hub)
 
-1. Fork this repo
-2. [vercel.com/new](https://vercel.com/new) → import your fork
-3. Add the env vars `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_REASONING_EFFORT` (copy the block from the Lab Hub)
-4. **Storage → Create → Neon** → connect it to the project → **Redeploy**
+1. Fork this repo (keep it **public**)
+2. Paste your fork's URL on the Lab Hub, then click **Deploy my app**
 
-The build migrates and seeds the database automatically.
+The hub builds your fork on our server, gives it its own Postgres database, plugs in your AI key, and puts it live at `https://<you>.lab.ravindu.space`. The first boot migrates and seeds the database automatically.
 
-Push a branch → you get a **preview URL**. Merge to `main` → production.
+To ship a change: commit → `git push` to `main` → click **Deploy latest from GitHub** on the hub. If the build fails, the hub shows the log: paste it into your AI coding tool.
 
 ## Run locally
 
-No Postgres needed on your laptop: you connect to the same Neon database as your live site.
+No Postgres needed on your laptop: you connect to the same database as your live site.
 
 ```bash
 npm install
 cp .env.example .env.local
 ```
 
-Then paste two things at the **bottom** of `.env.local`:
-
-1. Your LLM block from the Lab Hub
-2. Your database: Vercel → your project → **Storage** → your **Neon** database → **.env.local** tab → **Copy Snippet**
-
-(`vercel env pull` can't do this: the Neon variables are marked Sensitive, so the CLI only gets placeholders.)
+Then paste the block from **step 3 on the Lab Hub** (your AI key + your `DATABASE_URL`) at the **bottom** of `.env.local`, and:
 
 ```bash
 npm run dev
@@ -71,10 +64,10 @@ The tables and sample data already exist (your first deploy created them). ⚠�
 
 1. Edit `db/schema.ts`
 2. `npm run db:generate`: creates a migration in `drizzle/`
-3. `npm run db:migrate`: applies it to your Neon database now (Vercel also applies it on every deploy)
+3. `npm run db:migrate`: applies it to your database now (every deploy also applies it)
 4. Commit the migration
 
-It's plain Postgres (Drizzle + `DATABASE_URL`), so it also runs on Supabase, Coolify, or any server.
+It's plain Postgres (Drizzle + `DATABASE_URL`), so it also runs on Neon, Supabase, Vercel, or any server.
 
 ## Broke everything?
 

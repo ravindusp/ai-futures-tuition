@@ -1,5 +1,5 @@
 /**
- * Runs before `next build` on Vercel: applies migrations, then seeds once.
+ * Runs at container start (see Dockerfile): applies migrations, then seeds once.
  * If there's no database yet, it skips (with a warning) so the deploy still succeeds.
  */
 import { config } from "dotenv";
@@ -16,7 +16,8 @@ async function main() {
   if (!url) {
     console.warn(
       "\n⚠️  No DATABASE_URL: skipping migrations and seed.\n" +
-        "   On Vercel: Storage → Create → Neon → connect it to this project → Redeploy.\n"
+        "   Live site: click Deploy on the AI Futures Lab Hub. Locally: paste the step 3 block into .env.local.
+"
     );
     return;
   }

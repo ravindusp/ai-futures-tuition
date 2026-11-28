@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone", // used by the Dockerfile (Coolify tip); Vercel ignores it
+  output: "standalone", // used by the Dockerfile (Lab Hub hosting on Coolify)
   turbopack: {
     rules: {
       "*.css": {
