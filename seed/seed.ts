@@ -10,6 +10,7 @@ import { eq, sql } from "drizzle-orm";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getDb, schema } from "../lib/db";
+import { seedShowcaseExtras } from "./extras";
 
 async function main() {
   const db = getDb();
@@ -24,7 +25,7 @@ async function main() {
   const chunks = <T,>(arr: T[], n = 500) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 
   await db.transaction(async (tx) => {
-    for (const t of [schema.notes, schema.attendance, schema.marks, schema.assessments, schema.enrollments, schema.students, schema.classes]) {
+    for (const t of [schema.quizSessions, schema.reports, schema.payments, schema.notes, schema.attendance, schema.marks, schema.assessments, schema.enrollments, schema.students, schema.classes]) {
       await tx.delete(t);
     }
     await tx.insert(schema.classes).values(data.classes);
@@ -34,6 +35,7 @@ async function main() {
     for (const c of chunks(data.marks as (typeof schema.marks.$inferInsert)[])) await tx.insert(schema.marks).values(c);
     for (const c of chunks(data.attendance as (typeof schema.attendance.$inferInsert)[])) await tx.insert(schema.attendance).values(c);
     await tx.insert(schema.notes).values(data.notes);
+    await seedShowcaseExtras(tx, data);
     // keep auto-increment IDs in sync after inserting explicit IDs
     for (const t of ["classes", "students", "assessments", "notes"]) {
       await tx.execute(sql.raw(`select setval(pg_get_serial_sequence('${t}', 'id'), coalesce((select max(id) from ${t}), 1))`));
