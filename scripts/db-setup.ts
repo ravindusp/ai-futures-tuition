@@ -16,8 +16,7 @@ async function main() {
   if (!url) {
     console.warn(
       "\n⚠️  No DATABASE_URL: skipping migrations and seed.\n" +
-        "   Live site: click Deploy on the AI Futures Lab Hub. Locally: paste the step 3 block into .env.local.
-"
+        "   Live site: click Deploy on the AI Futures Lab Hub. Locally: paste the step 3 block into .env.local.\n"
     );
     return;
   }
