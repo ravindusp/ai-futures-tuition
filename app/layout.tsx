@@ -39,8 +39,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <CopilotProvider>
             <SidebarProvider>
               <AppSidebar classes={classes} atRisk={f?.kpis.atRisk ?? 0} />
-              <SidebarInset className="bg-dots">
-                <SiteHeader students={students} />
+              <SidebarInset className="bg-dots print:bg-none">
+                <div className="print:hidden"><SiteHeader students={students} /></div>
                 <main className="min-w-0 flex-1 px-4 py-6 pb-28 md:px-8">{hasDb ? children : <SetupNeeded />}</main>
               </SidebarInset>
             </SidebarProvider>

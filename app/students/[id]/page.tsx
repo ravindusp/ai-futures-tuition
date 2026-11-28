@@ -30,7 +30,7 @@ export default async function StudentPage({ params }: PageProps<"/students/[id]"
   const assessmentAvg = new Map(f.topicStats.map((t) => [`${t.classId}:${t.topic}`, t.avgPct]));
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 xl:grid-cols-[1fr_380px]">
+    <div className="mx-auto grid max-w-7xl gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="min-w-0 space-y-6">
         <Link href="/students" className="font-mono text-xs uppercase hover:underline">← Students</Link>
 

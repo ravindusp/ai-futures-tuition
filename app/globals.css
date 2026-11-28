@@ -285,3 +285,7 @@
   40% { transform: rotate(-4deg); }
   50% { transform: rotate(10deg); }
 }
+@media print {
+  [data-slot="sidebar"], [data-slot="sidebar-gap"], .aui-modal-anchor, nextjs-portal { display: none !important; }
+  body { background: white; }
+}

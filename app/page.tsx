@@ -37,7 +37,7 @@ export default async function Dashboard() {
 
       <AiBriefing />
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader>
             <CardTitle>Attendance trend</CardTitle>

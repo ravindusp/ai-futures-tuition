@@ -57,7 +57,7 @@ export function DevPanel() {
   const total = rows.reduce((a, r) => a + r.costUsd, 0);
 
   return (
-    <div className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 font-mono text-[11px] md:block">
+    <div className="print:hidden fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 font-mono text-[11px] md:block">
       {open && (
         <div className="mb-2 w-[520px] border-2 border-border bg-background shadow-[var(--shadow)]">
           <div className="grid grid-cols-[1fr_52px_52px_40px_70px_70px] gap-2 border-b-2 border-border bg-muted px-2 py-1 font-bold uppercase">
