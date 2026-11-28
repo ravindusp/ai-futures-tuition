@@ -1,7 +1,6 @@
 "use client";
 
 import { Moon, Search, Sparkles, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -63,9 +62,12 @@ export function SiteHeader({ students }: { students: { id: number; name: string 
 }
 
 function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const toggle = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  };
   return (
-    <Button variant="outline" size="icon" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label="Toggle theme">
+    <Button variant="outline" size="icon" onClick={toggle} aria-label="Toggle theme">
       <Sun className="hidden dark:block" />
       <Moon className="dark:hidden" />
     </Button>

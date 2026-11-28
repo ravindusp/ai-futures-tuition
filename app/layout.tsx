@@ -31,6 +31,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" suppressHydrationWarning className={`${montserrat.variable} ${spaceMono.variable} ${lora.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}` }} />
+      </head>
       <body className="min-h-full bg-background font-sans">
         <Providers>
           <CopilotProvider>

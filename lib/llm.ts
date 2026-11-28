@@ -52,6 +52,10 @@ export function track(route: string) {
     firstToken() {
       if (first == null) first = Date.now() - started;
     },
+    /** Pass as streamText's onChunk: records the first real token (text, reasoning or tool call). */
+    onChunk: ({ chunk }: { chunk: { type: string } }) => {
+      if (first == null && /text-delta|reasoning-delta|tool-input-start|tool-call/.test(chunk.type)) first = Date.now() - started;
+    },
     async done(usage: LanguageModelUsage | undefined, steps = 1) {
       const latencyMs = Date.now() - started;
       const row = {

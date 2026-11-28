@@ -157,7 +157,7 @@ export function ClassCard({ c }: { c: ClassOverviewData }) {
           <XAxis dataKey="topic" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: 9 }} tickFormatter={(t: string) => t.split(" ")[0].slice(0, 8)} />
           <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 9 }} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey="avgPct" stroke="var(--border)" strokeWidth={2}>
+          <Bar isAnimationActive={false} dataKey="avgPct" stroke="var(--border)" strokeWidth={2}>
             {c.topics.map((t) => (
               <Cell key={t.topic} fill={t.topic === c.weakestTopic ? "var(--secondary)" : "var(--chart-1)"} />
             ))}
@@ -222,20 +222,20 @@ export function ChartCard({ a }: { a: ChartArgs }) {
         {a.kind === "line" ? (
           <LineChart {...common}>
             {axes}
-            <Line dataKey="value" stroke="var(--color-value)" strokeWidth={3} dot={{ r: 3, strokeWidth: 2 }} />
-            {has2 && <Line dataKey="value2" stroke="var(--color-value2)" strokeWidth={3} dot={{ r: 3 }} />}
+            <Line isAnimationActive={false} dataKey="value" stroke="var(--color-value)" strokeWidth={3} dot={{ r: 3, strokeWidth: 2 }} />
+            {has2 && <Line isAnimationActive={false} dataKey="value2" stroke="var(--color-value2)" strokeWidth={3} dot={{ r: 3 }} />}
           </LineChart>
         ) : a.kind === "area" ? (
           <AreaChart {...common}>
             {axes}
-            <Area dataKey="value" stroke="var(--color-value)" fill="var(--color-value)" fillOpacity={0.15} strokeWidth={3} />
-            {has2 && <Area dataKey="value2" stroke="var(--color-value2)" fill="var(--color-value2)" fillOpacity={0.1} strokeWidth={3} />}
+            <Area isAnimationActive={false} dataKey="value" stroke="var(--color-value)" fill="var(--color-value)" fillOpacity={0.15} strokeWidth={3} />
+            {has2 && <Area isAnimationActive={false} dataKey="value2" stroke="var(--color-value2)" fill="var(--color-value2)" fillOpacity={0.1} strokeWidth={3} />}
           </AreaChart>
         ) : (
           <BarChart {...common}>
             {axes}
-            <Bar dataKey="value" fill="var(--color-value)" stroke="var(--border)" strokeWidth={2} />
-            {has2 && <Bar dataKey="value2" fill="var(--color-value2)" stroke="var(--border)" strokeWidth={2} />}
+            <Bar isAnimationActive={false} dataKey="value" fill="var(--color-value)" stroke="var(--border)" strokeWidth={2} />
+            {has2 && <Bar isAnimationActive={false} dataKey="value2" fill="var(--color-value2)" stroke="var(--border)" strokeWidth={2} />}
           </BarChart>
         )}
       </ChartContainer>

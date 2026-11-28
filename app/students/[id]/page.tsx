@@ -2,7 +2,7 @@ import { CalendarDays, Phone, School } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addNote } from "@/app/students/actions";
-import { FlagBadge, gradeOf, pctText } from "@/components/gen/bits";
+import { FlagBadge } from "@/components/gen/bits";
 import { MarksLine } from "@/components/students/student-charts";
 import { ParentMessageDialog, StudentSummary } from "@/components/students/student-ai";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { db, schema } from "@/lib/db";
 import { facts, studentRow } from "@/lib/copilot-data";
 import { getStudent } from "@/lib/tuition";
-import { lkr } from "@/lib/types";
+import { gradeOf, lkr, pctText } from "@/lib/types";
 import { eq } from "drizzle-orm";
 import { cn } from "@/lib/utils";
 

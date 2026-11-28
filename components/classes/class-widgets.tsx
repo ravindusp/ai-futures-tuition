@@ -16,7 +16,7 @@ export function TopicBars({ data, weakest }: { data: { topic: string; avgPct: nu
         <XAxis type="number" domain={[0, 100]} hide />
         <YAxis type="category" dataKey="topic" width={120} tickLine={false} axisLine={false} tick={{ fontSize: 11, fontWeight: 600 }} />
         <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="avgPct" stroke="var(--border)" strokeWidth={2} barSize={18}>
+        <Bar isAnimationActive={false} dataKey="avgPct" stroke="var(--border)" strokeWidth={2} barSize={18}>
           {data.map((d) => <Cell key={d.topic} fill={d.topic === weakest ? "var(--secondary)" : "var(--chart-1)"} />)}
           <LabelList dataKey="avgPct" position="right" formatter={(v: unknown) => `${Math.round(Number(v))}%`} className="fill-foreground font-mono text-[11px] font-bold" />
         </Bar>
@@ -34,7 +34,7 @@ export function TestTrend({ data }: { data: { label: string; title: string; avg:
         <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} />
         <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10 }} />
         <ChartTooltip content={<ChartTooltipContent labelFormatter={(_, p) => (p?.[0]?.payload as { title?: string })?.title ?? ""} />} />
-        <Line dataKey="avg" stroke="var(--color-avg)" strokeWidth={3} dot={{ r: 4, strokeWidth: 2, fill: "var(--background)" }} />
+        <Line isAnimationActive={false} dataKey="avg" stroke="var(--color-avg)" strokeWidth={3} dot={{ r: 4, strokeWidth: 2, fill: "var(--background)" }} />
       </LineChart>
     </ChartContainer>
   );

@@ -16,8 +16,8 @@ export function MarksLine({ data }: { data: { label: string; topic: string; pct:
         <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10 }} />
         <ReferenceLine y={40} stroke="var(--secondary)" strokeDasharray="4 4" label={{ value: "S/F line", fontSize: 9, fill: "var(--secondary)", position: "insideBottomRight" }} />
         <ChartTooltip content={<ChartTooltipContent labelFormatter={(_, p) => (p?.[0]?.payload as { topic?: string })?.topic ?? ""} />} />
-        <Line dataKey="classAvg" stroke="var(--color-classAvg)" strokeDasharray="5 4" strokeWidth={2} dot={false} />
-        <Line dataKey="pct" stroke="var(--color-pct)" strokeWidth={3} dot={{ r: 4, strokeWidth: 2, fill: "var(--background)" }} activeDot={{ r: 6 }} connectNulls />
+        <Line isAnimationActive={false} dataKey="classAvg" stroke="var(--color-classAvg)" strokeDasharray="5 4" strokeWidth={2} dot={false} />
+        <Line isAnimationActive={false} dataKey="pct" stroke="var(--color-pct)" strokeWidth={3} dot={{ r: 4, strokeWidth: 2, fill: "var(--background)" }} activeDot={{ r: 6 }} connectNulls />
       </LineChart>
     </ChartContainer>
   );

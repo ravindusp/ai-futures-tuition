@@ -49,7 +49,7 @@ export const AssistantModal: FC = () => {
         if (o) setView("thread");
       }}
     >
-      <AssistantModalPrimitive.Anchor className="aui-root aui-modal-anchor fixed end-5 bottom-5 z-40 h-12 w-auto">
+      <AssistantModalPrimitive.Anchor className="aui-root aui-modal-anchor fixed end-5 bottom-5 z-40 h-12 w-[184px]">
         <AssistantModalPrimitive.Trigger asChild>
           <AssistantModalButton />
         </AssistantModalPrimitive.Trigger>
@@ -196,7 +196,7 @@ const AssistantModalButton = forwardRef<
       tooltip={tooltip}
       side="left"
       {...rest}
-      className="aui-modal-button press relative h-12 gap-2 border-2 border-border bg-primary px-4 pl-11 text-primary-foreground shadow-[var(--shadow)] hover:bg-primary hover:text-primary-foreground"
+      className="aui-modal-button press relative h-12 w-full justify-start gap-2 border-2 border-border bg-primary px-4 pl-11 text-primary-foreground shadow-[var(--shadow)] hover:bg-primary hover:text-primary-foreground"
       ref={ref}
     >
       <BotIcon

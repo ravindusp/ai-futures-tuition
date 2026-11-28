@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     model: llm(),
     system,
     prompt,
-    onChunk: () => t.firstToken(),
+    onChunk: t.onChunk,
     onFinish: ({ totalUsage }) => t.done(totalUsage),
   });
   return result.toTextStreamResponse({ headers: { "x-blocked-notes": String(blocked) } });

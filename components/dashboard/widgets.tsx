@@ -125,7 +125,7 @@ export function AiBriefing() {
 export function AttendanceChart({ data }: { data: { week: string; pct: number }[] }) {
   const config = { pct: { label: "Attendance %", color: "var(--chart-1)" } } satisfies ChartConfig;
   return (
-    <ChartContainer config={config} className="aspect-auto h-56 w-full">
+    <ChartContainer config={config} className="aspect-auto h-80 w-full">
       <AreaChart data={data} margin={{ left: -20, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="att" x1="0" y1="0" x2="0" y2="1">
@@ -143,6 +143,8 @@ export function AttendanceChart({ data }: { data: { week: string; pct: number }[
   );
 }
 
+const SHORT: Record<string, string> = { "A/L Combined Maths": "C.Maths", "A/L Physics": "Physics", "A/L Chemistry": "Chem", "O/L Maths": "OL Maths", "O/L English": "English" };
+
 export function ClassMarksChart({ data }: { data: { name: string; avgPct: number; attendancePct: number }[] }) {
   const config = {
     avgPct: { label: "Avg mark %", color: "var(--chart-1)" },
@@ -150,7 +152,7 @@ export function ClassMarksChart({ data }: { data: { name: string; avgPct: number
   } satisfies ChartConfig;
   return (
     <ChartContainer config={config} className="aspect-auto h-56 w-full">
-      <BarChart data={data.map((d) => ({ ...d, short: d.name.replace(/ 20\d\d$/, "").replace("Combined ", "C. ") }))} margin={{ left: -20, right: 8, top: 8 }}>
+      <BarChart data={data.map((d) => ({ ...d, short: SHORT[d.name.replace(/ 20\d\d$/, "")] ?? d.name }))} margin={{ left: -20, right: 8, top: 8 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         <XAxis dataKey="short" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} interval={0} />
         <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />

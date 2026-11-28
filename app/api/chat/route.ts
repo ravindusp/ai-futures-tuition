@@ -116,7 +116,7 @@ export async function POST(req: Request) {
     messages: await convertToModelMessages(messages),
     tools: { ...serverTools, ...frontendTools(tools ?? {}) },
     stopWhen: isStepCount(8),
-    onChunk: () => t.firstToken(),
+    onChunk: t.onChunk,
     onFinish: ({ totalUsage, steps }) => t.done(totalUsage, steps.length),
     onError: ({ error }) => console.error("[copilot]", error),
   });

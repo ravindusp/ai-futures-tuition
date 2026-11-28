@@ -111,13 +111,4 @@ export function GenLoading({ label }: { label: string }) {
   );
 }
 
-export const pctText = (n: number | null | undefined) => (n == null || Number.isNaN(n) ? "—" : `${Math.round(n)}%`);
-
-export function gradeOf(p: number | null | undefined) {
-  if (p == null) return "—";
-  if (p >= 75) return "A";
-  if (p >= 65) return "B";
-  if (p >= 55) return "C";
-  if (p >= 40) return "S";
-  return "F";
-}
+export { gradeOf, pctText } from "@/lib/types";

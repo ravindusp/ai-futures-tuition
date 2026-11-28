@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassActions, TestTrend, TopicBars } from "@/components/classes/class-widgets";
-import { gradeOf, pctText } from "@/components/gen/bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { classOverview } from "@/lib/copilot-data";
 import { getClass } from "@/lib/tuition";
-import { lkr } from "@/lib/types";
+import { gradeOf, lkr, pctText } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export default async function ClassPage({ params }: PageProps<"/classes/[id]">) {
