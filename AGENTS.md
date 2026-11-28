@@ -10,6 +10,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project conventions (AI Futures starter)
 
+### ⚠️ Database rules (read first)
+
+- The student's laptop and their live site share ONE Postgres database (`DATABASE_URL`). There is no separate dev database.
+- NEVER run `npm run db:seed`, `npm run db:reset`, `drizzle-kit push`, or any `DROP`/`TRUNCATE`/`DELETE FROM` without a `WHERE`. They wipe the live app's data. The seed script refuses unless `CONFIRM_WIPE=yes` is set: never set it yourself; only the student may, after you explain it deletes everything.
+- Schema changes: additive only (new tables/columns). Edit `db/schema.ts` → `npm run db:generate` → `npm run db:migrate` → commit the `drizzle/` folder. Never drop or rename tables/columns.
+- Never edit or delete files in `drizzle/` that are already committed.
+
 - Next.js App Router + TypeScript + Tailwind + shadcn/ui (`npx shadcn@latest add <component>`). `cacheComponents` is OFF; pages use `export const dynamic = "force-dynamic"` (set in the root layout).
 - Database: Drizzle ORM + plain Postgres via `DATABASE_URL` (`lib/db.ts`). Do NOT use provider-specific SDKs (no supabase-js, no @neondatabase/serverless). Schema in `db/schema.ts`; after changing it run `npm run db:generate` and commit the migration in `drizzle/`.
 - LLM: all calls go through `lib/ai.ts` using the OpenAI-compatible Chat Completions API (`openai` npm package) with `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. Default model `deepseek/deepseek-v4.1-flash-1017` (via OpenRouter) is multimodal (images via `image_url` content parts). Spread `reasoningParams()` into every request so `LLM_REASONING_EFFORT` (none/minimal/low/medium/high/xhigh/max; GLM models need at least low) applies. Keep the provider fallback chain working.

@@ -19,6 +19,14 @@ async function main() {
     console.log("✓ Database already seeded, skipping");
     return;
   }
+  if (seeded && process.env.CONFIRM_WIPE !== "yes") {
+    console.error(
+      "\n✋ Refusing to seed: this database already has data, and seeding DELETES ALL OF IT.\n" +
+        "   Your laptop and your live site share this database, so this would wipe your live app too.\n" +
+        "   If you really want to start over: CONFIRM_WIPE=yes npm run db:reset\n"
+    );
+    process.exit(1);
+  }
 
   const data = JSON.parse(readFileSync(join(process.cwd(), "seed/data.json"), "utf8"));
   const chunks = <T,>(arr: T[], n = 500) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
