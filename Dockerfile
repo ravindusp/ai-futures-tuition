@@ -25,5 +25,6 @@ COPY lib ./lib
 COPY seed ./seed
 COPY scripts ./scripts
 EXPOSE 3000
-HEALTHCHECK CMD wget -qO- http://localhost:3000/api/health || exit 1
+HEALTHCHECK --start-period=30s --interval=5s --timeout=5s --retries=12 \
+  CMD wget -qO- http://127.0.0.1:3000/api/health > /dev/null || exit 1
 CMD ["sh", "-c", "npx tsx scripts/db-setup.ts && node server.js"]
